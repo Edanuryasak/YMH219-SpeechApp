@@ -14,7 +14,14 @@ public sealed class TextToSpeechService : IDisposable
 
     public TextToSpeechService()
     {
-        _synth.SetOutputToDefaultAudioDevice();
+        try
+        {
+            _synth.SetOutputToDefaultAudioDevice();
+        }
+        catch (Exception)
+        {
+            // Ses çıkış cihazı yoksa uygulama yine de açılabilsin.
+        }
         _synth.SpeakCompleted += (_, _) => SetState(TtsState.Idle);
     }
 
